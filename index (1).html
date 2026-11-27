@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBER SMART: Think before you tap</title>
+<meta name="description" content="A digital safety campaign for school students: four moves for suspicious messages, practice scenarios, a pledge and a family checklist.">
+<style>
+:root{--paper:#fff;--ink:#000;--mist:#efefef;--mute:#4d4d4d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#000;--ink:#fff;--mist:#1c1c1c;--mute:#bdbdbd;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 Georgia,"Times New Roman",serif}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.sans,button,summary,nav{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav{border-bottom:2px solid var(--ink);font-size:.9rem;font-weight:700}
+nav .w{display:flex;gap:20px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+nav .brand{margin-right:auto;letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;padding:64px 0 56px;align-items:start}
+h1{font-size:clamp(3rem,8.5vw,6.2rem);line-height:.94;margin:0 0 24px;font-weight:900;letter-spacing:-.035em}
+.lede{font-size:1.2rem;max-width:30em;margin:0 0 12px}
+.cap{font:700 .85rem/1.4 "Helvetica Neue",Arial,sans-serif;margin:0 0 8px}
+.card{border:3px solid var(--ink);padding:20px 22px;background:var(--paper)}
+.card p{margin:0 0 14px}.card p:last-child{margin:0}
+.from{font-size:.9rem;color:var(--mute)}
+.flag{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dashed var(--ink);padding:0;cursor:pointer;text-align:left}
+.flag:hover{background:var(--mist)}
+.flag[aria-pressed=true]{background:var(--ink);color:var(--paper);border-bottom-color:transparent}
+#found{font:700 .95rem Helvetica,Arial,sans-serif;margin:12px 0 6px}
+#why{margin:0;padding-left:1.1em;font-size:.98rem}#why li{margin:.35rem 0}
+#reveal{margin-top:14px;border:3px solid var(--ink);background:var(--ink);color:var(--paper);padding:16px 20px}
+#reveal p{margin:0 0 8px;font-family:Helvetica,Arial,sans-serif;font-weight:700}
+#reveal ol{margin:0;padding-left:1.2em}
+section{padding:56px 0;border-top:2px solid var(--ink)}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:900}
+.intro{max-width:34em;margin:0 0 28px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink)}
+.steps li{padding:20px;border-right:3px solid var(--ink)}.steps li:last-child{border-right:0}
+.steps .n{font:900 3.4rem/1 Helvetica,Arial,sans-serif;display:block;margin-bottom:8px}
+.steps b{font:800 1.25rem Helvetica,Arial,sans-serif;display:block;margin-bottom:6px;letter-spacing:.02em}
+.steps span.t{font-size:.98rem;line-height:1.5;display:block}
+details{border-top:2px solid var(--ink)}details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;padding:14px 0;font-weight:800;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details div{padding:0 0 16px;max-width:42em}details div p{margin:.3rem 0}
+.q{border:2px solid var(--ink);padding:18px 20px;margin:0 0 16px}
+.q p{margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+button.o,button.act{font:700 1rem Helvetica,Arial,sans-serif;text-align:left;cursor:pointer;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:9px 14px}
+button.o:hover,button.act:hover{background:var(--ink);color:var(--paper)}
+button.o[data-r=good]{background:var(--ink);color:var(--paper)}
+button.o[data-r=bad]{text-decoration:line-through}
+.fb{margin:10px 0 0;font-weight:700;font-family:Helvetica,Arial,sans-serif;font-size:.95rem}
+#score{font:800 1.3rem Helvetica,Arial,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.pledge{background:var(--mist);border:2px solid var(--ink);padding:20px 22px}
+input[type=text]{font:inherit;padding:9px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);width:100%;max-width:20em;margin:8px 0}
+.check{list-style:none;margin:0;padding:0}.check li{margin:0 0 10px}
+.check label{display:flex;gap:12px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--ink)}
+#prog{height:12px;border:2px solid var(--ink);margin:6px 0 4px}#bar{height:100%;width:0;background:var(--ink)}
+.help{border:3px solid var(--ink);padding:22px 24px}
+ol.refs{padding-left:1.4em;font-size:.95rem;color:var(--mute)}
+footer{border-top:2px solid var(--ink);padding:24px 0 48px;font-size:.9rem;color:var(--mute)}
+@media(max-width:820px){.hero,.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.steps li{border-bottom:3px solid var(--ink)}.steps li:nth-child(2){border-right:0}.steps li:nth-child(n+3){border-bottom:0}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}.steps li{border-right:0!important;border-bottom:3px solid var(--ink)!important}.steps li:last-child{border-bottom:0!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="w">
+<a class="brand" href="#top">CYBER SMART</a><a href="#steps">Four moves</a><a href="#threats">Threats</a><a href="#practise">Practise</a><a href="#pledge">Pledge</a><a href="#help">Get help</a>
+</div></nav>
+
+<main id="top">
+<div class="w hero">
+  <div>
+    <h1>Think before you tap.</h1>
+    <p class="lede">Most online scams work by rushing you. CYBER SMART gives school students four moves that slow things down, so a suspicious message gets checked before it gets a reply.</p>
+    <p class="lede">Try it on the message at right. It is fictional.</p>
+  </div>
+  <div>
+    <p class="cap">Tap every part of this message that looks wrong.</p>
+    <div class="card" role="group" aria-label="Fictional suspicious message">
+      <p class="from">From: <button class="flag" data-i="0" aria-pressed="false">School-Help@sch00l-portal.example</button></p>
+      <p>Your school account <button class="flag" data-i="1" aria-pressed="false">will close in 10 minutes</button>. <button class="flag" data-i="2" aria-pressed="false">Sign in here</button> to keep your files.</p>
+      <p>If the page won’t open, <button class="flag" data-i="3" aria-pressed="false">reply with your password</button> and we will fix it.</p>
+    </div>
+    <p id="found" aria-live="polite">0 of 4 warning signs found</p>
+    <ul id="why"></ul>
+    <div id="reveal" hidden>
+      <p>You found them all. Now do this:</p>
+      <ol><li><b>Stop.</b> Don’t click or reply.</li><li><b>Check.</b> Ask a teacher or open the school platform yourself.</li><li><b>Protect.</b> Never share the password.</li><li><b>Tell.</b> Show a trusted adult.</li></ol>
+    </div>
+  </div>
+</div>
+
+<section id="steps"><div class="w">
+  <h2>Four moves for any suspicious moment</h2>
+  <p class="intro">The same routine works for messages, links, downloads, game chats and strangers who feel too friendly.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><b>STOP</b><span class="t">Pause before you click, reply, download, pay or share.</span></li>
+    <li><span class="n">2</span><b>CHECK</b><span class="t">Look at the sender, spelling and link. Confirm through a different trusted channel.</span></li>
+    <li><span class="n">3</span><b>PROTECT</b><span class="t">Keep passwords private, use unique ones, and share less personal information.</span></li>
+    <li><span class="n">4</span><b>TELL</b><span class="t">Tell a trusted adult early. Asking for help is the responsible thing to do.</span></li>
+  </ol>
+</div></section>
+
+<section id="threats"><div class="w">
+  <h2>Eight things to watch for</h2>
+  <p class="intro">Open each one for the warning sign and the safe response. These are examples, not a claim that everyone will meet every threat.</p>
+  <details><summary>Phishing and fake messages</summary><div><p><b>Sign:</b> urgent tone, unexpected prize, request to sign in, unfamiliar sender.</p><p><b>Do:</b> don’t use the link. Go to the site yourself or ask a teacher.</p></div></details>
+  <details><summary>Account takeover</summary><div><p><b>Sign:</b> login alerts you didn’t expect, messages you never sent, changed account details.</p><p><b>Do:</b> tell an adult, and use a different password on each important account.</p></div></details>
+  <details><summary>Malware and unsafe downloads</summary><div><p><b>Sign:</b> files from unknown sources, pop-ups, apps asking for permissions they don’t need.</p><p><b>Do:</b> use trusted app sources and ask an adult before installing.</p></div></details>
+  <details><summary>Fake profiles</summary><div><p><b>Sign:</b> a familiar name with unusual requests, or pressure to keep a chat secret.</p><p><b>Do:</b> check with the real person another way. Don’t meet an online-only contact without a trusted adult.</p></div></details>
+  <details><summary>Cyberbullying</summary><div><p><b>Sign:</b> repeated hurtful posts, humiliating group messages, threats.</p><p><b>Do:</b> don’t join in, like or forward. Support the person and tell a trusted adult.</p></div></details>
+  <details><summary>Oversharing</summary><div><p><b>Sign:</b> requests for your address, school, live location or private photos.</p><p><b>Do:</b> keep these private, and ask permission before posting anyone else’s photo.</p></div></details>
+  <details><summary>Unsafe gaming chats</summary><div><p><b>Sign:</b> requests for passwords, payment details or a real-world meeting.</p><p><b>Do:</b> stop chatting and tell a trusted adult.</p></div></details>
+  <details><summary>Misinformation</summary><div><p><b>Sign:</b> sensational claims, no trustworthy source, pressure to forward quickly.</p><p><b>Do:</b> check with a reliable source before you share.</p></div></details>
+</div></section>
+
+<section id="practise"><div class="w">
+  <h2>Practise</h2>
+  <p class="intro">Five questions. Nothing is saved or sent anywhere.</p>
+  <div id="quiz"></div>
+  <p id="score" aria-live="polite"></p>
+</div></section>
+
+<section id="pledge"><div class="w two">
+  <div>
+    <h2>Make the pledge</h2>
+    <div class="pledge">
+      <p>I will use the internet responsibly and respectfully. I will stop before clicking, check before trusting, protect my passwords and private information, ask before sharing another person’s photo, never forward cyberbullying, and tell a trusted adult when something feels wrong.</p>
+      <label class="sans" for="nm"><b>Your name (optional)</b></label><br>
+      <input type="text" id="nm" autocomplete="off">
+      <button class="act" id="take">Take the pledge</button>
+      <p id="taken" class="fb" aria-live="polite"></p>
+    </div>
+  </div>
+  <div>
+    <h2>Family checklist</h2>
+    <p class="intro">Talk these through at home. Never write a password on a checklist.</p>
+    <ul class="check" id="cl"></ul>
+    <div id="prog"><div id="bar"></div></div>
+    <p class="fb" id="ptxt" aria-live="polite">0 of 8 done</p>
+  </div>
+</div></section>
+
+<section id="help"><div class="w">
+  <h2>Where to get help</h2>
+  <div class="help">
+    <p><b class="sans">Start with a trusted adult:</b> a parent, teacher, counsellor or your school’s safeguarding contact. Don’t investigate or confront anyone yourself, and you are never to blame for being targeted.</p>
+    <p>To report cybercrime in India, use the official <a href="https://www.cybercrime.gov.in"><b>National Cyber Crime Reporting Portal</b></a>. Involve a parent or trusted adult. The helpline <b>1930</b> is for financial cyber fraud, not a general emergency number. Always check current details on the official portal.</p>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li>CERT-In, “Online Safety of Children and Parents,” Advisory CIAD-2020-0012, Apr. 2020.</li>
+    <li>CIET, NCERT, “Cyber Safety &amp; Security: CIET-NCERT Resources.”</li>
+    <li>NCPCR, “Preventing Bullying and Cyberbullying: Guidelines for Schools,” 2024.</li>
+    <li>CERT-In, “Awareness Booklets.”</li>
+    <li>Ministry of Home Affairs, National Cyber Crime Reporting Portal, “Online Safety Tips.”</li>
+    <li>Press Information Bureau, “National Cybercrime Response Mechanism,” Jul. 2026.</li>
+  </ol>
+</div></section>
+</main>
+<footer><div class="w">Academic project for a Digital Literacy course, SRM University-AP. Educational use only. This site collects no personal data and stores nothing.</div></footer>
+
+<script>
+(function(){
+var W=["The sender’s domain imitates a school name with a zero in place of an “o”.","A countdown is pressure. Scammers want you to act before you think.","An unexpected sign-in link is a classic way to steal passwords.","No real school asks for your password by reply."];
+var flags=document.querySelectorAll(".flag"),why=document.getElementById("why"),n=0,shown={};
+flags.forEach(function(b){b.addEventListener("click",function(){
+  var i=+b.dataset.i,on=b.getAttribute("aria-pressed")!=="true";
+  b.setAttribute("aria-pressed",on);
+  if(on&&!shown[i]){shown[i]=1;var li=document.createElement("li");li.textContent=W[i];why.appendChild(li);n++;}
+  document.getElementById("found").textContent=n+" of 4 warning signs found";
+  if(n===4)document.getElementById("reveal").hidden=false;
+});});
+
+var Q=[
+["A message says your school account will close unless you sign in through an unfamiliar link. What should you do?",["Click quickly before it closes","Check through the school’s known platform or a teacher","Forward it to friends"],1,"Urgency plus an unexpected link is a reason to pause and verify."],
+["Should you share your password with a close friend?",["Yes, if you trust them","Only for games","No, passwords stay private"],2,"Friends can be impersonated, and accounts can be misused even by people we trust."],
+["Is your live location always safe to post publicly?",["Yes","No, it can show where you are","Only on weekends"],1,"Location can reveal routines and where you are right now."],
+["A group chat keeps targeting one student. What is a safe response?",["Join in so you’re not next","Don’t join or forward it; support them and tell a trusted adult","Reply with insults"],1,"Don’t amplify it. Support the person and bring in an adult."],
+["A familiar profile asks you for an unusual favour. What now?",["Do it quickly","Ignore your instincts","Verify through a separate trusted channel"],2,"A familiar name can be faked. Confirm another way."]];
+var box=document.getElementById("quiz"),right=0,done=0;
+Q.forEach(function(q,i){
+  var d=document.createElement("div");d.className="q";
+  var p=document.createElement("p");p.innerHTML="<b>"+(i+1)+".</b> ";p.appendChild(document.createTextNode(q[0]));d.appendChild(p);
+  var o=document.createElement("div");o.className="opts";var fb=document.createElement("p");fb.className="fb";fb.setAttribute("aria-live","polite");
+  var btns=[];
+  q[1].forEach(function(t,j){var b=document.createElement("button");b.className="o";b.textContent=t;btns.push(b);
+    b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;done++;
+      btns[q[2]].dataset.r="good";
+      if(j===q[2]){right++;fb.textContent="Correct. "+q[3];}else{b.dataset.r="bad";fb.textContent="Not quite. "+q[3];}
+      if(done===Q.length)document.getElementById("score").textContent="You scored "+right+" out of "+Q.length+".";};
+    o.appendChild(b);});
+  d.appendChild(o);d.appendChild(fb);box.appendChild(d);});
+
+document.getElementById("take").onclick=function(){
+  var v=document.getElementById("nm").value.trim();
+  document.getElementById("taken").textContent=(v?v+", you":"You")+" took the pledge. Stop, check, protect, tell.";};
+
+var C=["Important accounts use strong, unique passwords.","Passwords are never shared in messages or with friends.","Extra sign-in protection is on where available.","Devices and apps are updated from trusted sources.","Privacy settings are reviewed on social and gaming accounts.","Public profiles don’t show address, phone number or live location.","Everyone knows which teacher or school contact can help.","The family knows where to find the official reporting portal."];
+var cl=document.getElementById("cl");
+C.forEach(function(t){var li=document.createElement("li"),l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";
+  c.onchange=function(){var k=cl.querySelectorAll("input:checked").length;document.getElementById("bar").style.width=(k/C.length*100)+"%";document.getElementById("ptxt").textContent=k+" of "+C.length+" done";};
+  l.appendChild(c);l.appendChild(document.createTextNode(t));li.appendChild(l);cl.appendChild(li);});
+})();
+</script>
+</body>
+</html>
